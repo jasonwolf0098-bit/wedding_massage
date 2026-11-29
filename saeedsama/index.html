@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>دعوت‌نامه مراسم عقد سعید و سما</title>
+  <title>دعوت‌نامه مراسم بله‌برون سعید و سما</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,7 +12,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      background-color: #111317;
+      background-color: #0f1115;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -21,10 +21,10 @@
       font-family: system-ui, -apple-system, sans-serif;
       padding: 16px 8px;
       overflow-x: hidden;
-      color: #fff;
+      color: #333;
     }
 
-    /* بارش ذرات درخشان و سبک طلایی */
+    /* بارش ذرات طلایی و قلب‌های صورتی */
     #sparkleCanvas {
       position: fixed;
       top: 0;
@@ -35,11 +35,12 @@
       z-index: 50;
     }
 
+    /* کارت دعوت اصلی */
     .wrapper {
       position: relative;
       max-width: 450px;
       width: 100%;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
       border-radius: 20px;
       overflow: hidden;
       background: #ffffff;
@@ -86,75 +87,44 @@
       fill: #ffffff;
     }
 
-    /* پرده ورودی با پاکت بزرگ و جذاب */
+    /* پرده ورودی با تصویر پاکت */
     #overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #232730 0%, #0d0f12 100%);
+      background: #0f1115;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       z-index: 9999;
       cursor: pointer;
+      padding: 16px;
       transition: opacity 0.6s ease, visibility 0.6s;
     }
 
-    .envelope-card {
-      width: 82vw;
-      max-width: 320px;
-      background: linear-gradient(145deg, #f7efe1 0%, #e2d1b3 100%);
-      border: 2px solid #d4b886;
-      border-radius: 20px;
-      padding: 35px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.5);
-      animation: floatEnvelope 2.6s ease-in-out infinite;
-      transition: transform 0.6s ease, opacity 0.6s ease;
+    .pocket-wrapper {
+      width: 92vw;
+      max-width: 440px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(230, 200, 160, 0.25);
+      border: 2px solid rgba(230, 200, 160, 0.6);
+      animation: gentleFloat 3s ease-in-out infinite;
+      transition: transform 0.5s ease, opacity 0.5s ease;
     }
 
-    @keyframes floatEnvelope {
+    @keyframes gentleFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.02); }
+      50% { transform: translateY(-7px) scale(1.015); }
     }
 
-    .envelope-icon {
-      font-size: 4rem;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+    .pocket-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
-    .envelope-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #7a581e;
-      letter-spacing: 2px;
-      margin-bottom: 6px;
-    }
-
-    .envelope-sub {
-      font-size: 0.95rem;
-      color: #9c7b44;
-      margin-bottom: 22px;
-    }
-
-    .seal-badge {
-      background: linear-gradient(135deg, #c59f5b 0%, #9e752e 100%);
-      color: #fff;
-      padding: 10px 24px;
-      border-radius: 30px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      box-shadow: 0 4px 15px rgba(158, 117, 46, 0.4);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* فلش فید سفید رنگ */
+    /* فلاش سفید محو شونده هنگام باز شدن */
     #whiteFlash {
       position: fixed;
       inset: 0;
@@ -162,16 +132,16 @@
       opacity: 0;
       pointer-events: none;
       z-index: 10000;
-      transition: opacity 0.5s ease-out;
+      transition: opacity 0.45s ease-in-out;
     }
 
-    /* دکمه قطع و وصل صدا */
+    /* دکمه کنترل صوت */
     .audio-toggle {
       position: fixed;
       bottom: 24px;
       right: 24px;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 50%;
       width: 44px;
       height: 44px;
@@ -185,31 +155,24 @@
 </head>
 <body>
 
-  <!-- باران ملایم و اکلیلی -->
+  <!-- بارش ذرات و قلب‌های صورتی -->
   <canvas id="sparkleCanvas"></canvas>
 
   <!-- لایه فلاش سفید -->
   <div id="whiteFlash"></div>
 
-  <!-- پرده پاکت نامه بزرگ و تعاملی -->
+  <!-- پرده پاکت نامه ورودی -->
   <div id="overlay" onclick="openEnvelope()">
-    <div class="envelope-card" id="envelopeBox">
-      <div class="envelope-icon">💌</div>
-      <div class="envelope-title">S & S</div>
-      <div class="envelope-sub">پیوند آسمانی سعید و سما</div>
-      <div class="seal-badge">
-        <span>لمس کنید تا باز شود</span>
-        <span>✨</span>
-      </div>
+    <div class="pocket-wrapper" id="pocketBox">
+      <img src="pocket.webp" alt="پاکت دعوت‌نامه بله‌برون" class="pocket-img">
     </div>
   </div>
 
   <!-- کارت دعوت اصلی -->
   <div class="wrapper">
-    <img src="card.webp" alt="کارت دعوت عقد سعید و سما" class="card-img">
+    <img src="card.webp" alt="کارت دعوت سعید و سما" class="card-img">
 
     <div class="location-box">
-      <!-- لینک اختصاصی نشان شما -->
       <a href="https://nshn.ir/rbvZZBNxRwWd" target="_blank" class="neshan-btn">
         <svg viewBox="0 0 24 24">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
@@ -224,7 +187,7 @@
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- دکمه شناور کنترل موزیک -->
+  <!-- دکمه شناور صوت -->
   <div class="audio-toggle" onclick="toggleAudio()" title="قطع/وصل صدا">
     <span id="soundIcon">🔊</span>
   </div>
@@ -232,7 +195,7 @@
   <script>
     const audio = document.getElementById('weddingAudio');
     const overlay = document.getElementById('overlay');
-    const envelopeBox = document.getElementById('envelopeBox');
+    const pocketBox = document.getElementById('pocketBox');
     const whiteFlash = document.getElementById('whiteFlash');
     const soundIcon = document.getElementById('soundIcon');
     let opened = false;
@@ -241,22 +204,22 @@
       if (opened) return;
       opened = true;
 
-      // پخش آهنگ
+      // پخش صدا
       audio.play().catch(err => console.log('Audio autoplay prevented'));
 
-      // انیمیشن زوم و باز شدن پاکت
-      envelopeBox.style.transform = 'scale(1.15)';
-      envelopeBox.style.opacity = '0.4';
+      // بزرگ‌نمایی ملایم پاکت
+      pocketBox.style.transform = 'scale(1.08)';
+      pocketBox.style.opacity = '0';
 
-      // فید سفید شیک (Fade In / Fade Out)
+      // فلاش سفید Fade In / Fade Out
       setTimeout(() => {
         whiteFlash.style.opacity = '1';
-      }, 300);
+      }, 200);
 
       setTimeout(() => {
         overlay.style.display = 'none';
         whiteFlash.style.opacity = '0';
-      }, 750);
+      }, 650);
     }
 
     function toggleAudio() {
@@ -269,7 +232,7 @@
       }
     }
 
-    // بارش ریز و ملایم ذرات براق و نورانی
+    // انیمیشن بارش باران طلایی و قلب‌های صورتی
     const canvas = document.getElementById('sparkleCanvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -281,45 +244,70 @@
     });
 
     const particles = [];
-    const colors = ['#fcedc7', '#e2be75', '#ffffff', '#ffd27f'];
+    const colors = ['#fcedc7', '#e2be75', '#ffffff', '#ff9ebb', '#ff6b9d'];
 
-    for (let i = 0; i < 35; i++) {
+    for (let i = 0; i < 42; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 2.2 + 0.8,
+        r: Math.random() * 2.8 + 0.9,
         color: colors[Math.floor(Math.random() * colors.length)],
-        vy: Math.random() * 0.7 + 0.3,
+        isHeart: Math.random() > 0.55,
+        vy: Math.random() * 0.75 + 0.35,
         vx: Math.random() * 0.4 - 0.2,
         alpha: Math.random() * 0.7 + 0.3,
         dAlpha: Math.random() * 0.02
       });
     }
 
-    function renderSparkles() {
+    function drawHeart(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.shadowBlur = 4;
+      ctx.shadowColor = color;
+      ctx.moveTo(x, y + size / 4);
+      ctx.quadraticCurveTo(x, y, x + size / 4, y);
+      ctx.quadraticCurveTo(x + size / 2, y, x + size / 2, y + size / 4);
+      ctx.quadraticCurveTo(x + size / 2, y, x + (3 * size) / 4, y);
+      ctx.quadraticCurveTo(x + size, y, x + size, y + size / 4);
+      ctx.quadraticCurveTo(x + size, y + size / 2, x + (3 * size) / 4, (y + size / 4) + size / 2);
+      ctx.lineTo(x + size / 2, y + size);
+      ctx.lineTo(x + size / 4, (y + size / 4) + size / 2);
+      ctx.quadraticCurveTo(x, y + size / 2, x, y + size / 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderScene() {
       ctx.clearRect(0, 0, width, height);
       particles.forEach(p => {
         p.y += p.vy;
         p.x += Math.sin(p.y * 0.015) * 0.3 + p.vx;
         p.alpha += p.dAlpha;
-        if (p.alpha > 0.95 || p.alpha < 0.2) p.dAlpha = -p.dAlpha;
+        if (p.alpha > 0.95 || p.alpha < 0.25) p.dAlpha = -p.dAlpha;
 
         if (p.y > height) {
-          p.y = -10;
+          p.y = -12;
           p.x = Math.random() * width;
         }
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
-        ctx.shadowBlur = 3;
-        ctx.shadowColor = p.color;
-        ctx.fill();
+        if (p.isHeart) {
+          drawHeart(p.x, p.y, p.r * 3.2, p.color, p.alpha);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = p.color;
+          ctx.fill();
+        }
       });
-      requestAnimationFrame(renderSparkles);
+      requestAnimationFrame(renderScene);
     }
-    renderSparkles();
+    renderScene();
   </script>
 </body>
 </html>
